@@ -44,3 +44,85 @@ def test_chunk_text_empty():
 
     assert len(chunk_list) == 0
     assert chunk_list == []
+
+def test_chunk_text_paragraph():
+    testo = "Primo paragrafo.\n\nSecondo paragrafo.\n\n\nTerzo paragrafo."
+    nome = "test"
+
+    chunk_list = chunking.chunk_text_paragraph(testo, nome)
+    
+    assert len(chunk_list) == 3
+
+    assert chunk_list[0].testo == "Primo paragrafo."
+    assert chunk_list[1].testo == "Secondo paragrafo."
+    assert chunk_list[2].testo == "Terzo paragrafo."
+
+    assert chunk_list[0].documento == "test"
+
+    assert chunk_list[0].indice == 0
+    assert chunk_list[1].indice == 1
+    assert chunk_list[2].indice == 2
+    
+
+
+def test_chunk_text_paragraph_empty():
+    
+    testo = ""
+    nome = "test"
+
+    chunk_list = chunking.chunk_text_paragraph(testo, nome)
+    
+    assert len(chunk_list) == 0
+
+    assert chunk_list == []
+
+def test_chunk_text_paragraph_newline_pari():
+    testo = "Primo paragrafo\n\nSecondo paragrafo\n\nTerzo paragrafo"
+    nome = "Test"
+
+    chunk_list = chunking.chunk_text_paragraph(testo, nome)
+
+    assert len(chunk_list) == 3
+    assert chunk_list[0].testo == "Primo paragrafo"
+    assert chunk_list[1].testo == "Secondo paragrafo"
+    assert chunk_list[2].testo == "Terzo paragrafo"
+
+    assert chunk_list[0].indice == 0
+    assert chunk_list[1].indice == 1
+    assert chunk_list[2].indice == 2
+    
+
+
+def test_chunk_text_paragraph_newline_dispari():
+    testo = "Primo paragrafo\n\n\nSecondo paragrafo"
+    nome = "Test"
+
+    chunk_list = chunking.chunk_text_paragraph(testo, nome)
+
+    assert len(chunk_list) == 2
+    assert chunk_list[0].testo == "Primo paragrafo"
+    assert chunk_list[1].testo == "Secondo paragrafo"
+
+    assert chunk_list[0].indice == 0
+    assert chunk_list[1].indice == 1
+
+def test_chunk_text_paragraph_one_paragraph():
+
+    testo = "Primo paragrafo ed unico paragrafo"
+    nome = "Test"
+
+    chunk_list = chunking.chunk_text_paragraph(testo, nome)
+
+    assert len(chunk_list) == 1
+    assert chunk_list[0].testo == "Primo paragrafo ed unico paragrafo"
+
+    assert chunk_list[0].indice == 0
+
+def test_chunk_text_paragraph_solo_spazi():
+    testo = "\n\n   \n\n"
+    nome = "Test"
+
+    chunk_list = chunking.chunk_text_paragraph(testo, nome)
+
+    assert len(chunk_list) == 0
+    assert chunk_list == []
