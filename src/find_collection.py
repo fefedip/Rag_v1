@@ -28,5 +28,5 @@ def cerca(domanda, k):
 
     return risultati_finali
 
-for r in cerca("Cos'è un caso d'uso?", 3):
-    print(r[3], r[1], r[4]["indice"])
+#for r in cerca("Cos'è un caso d'uso?", 3):
+    #print(r[3], r[1], r[4]["indice"])

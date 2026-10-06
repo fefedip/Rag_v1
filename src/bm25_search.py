@@ -44,5 +44,5 @@ def bm25_cerca(domanda, k):
     return risultati_utili
 
 
-for r in bm25_cerca("Cos'è un caso d'uso?", 3):
-    print(r[3], r[1], r[4]["indice"])
+#for r in bm25_cerca("Cos'è un caso d'uso?", 3):
+    #print(r[3], r[1], r[4]["indice"])
