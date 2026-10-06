@@ -1,5 +1,4 @@
 from sentence_transformers import SentenceTransformer
-from chunking import Chunk
 import chromadb
 
 
@@ -21,11 +20,13 @@ def cerca(domanda, k):
 
     for i in range(k):
         punteggio = (2 - risultato["distances"][0][i]) / 2
-        documento = risultato["metadatas"][0][i]["documento"]
-        indice = risultato["metadatas"][0][i]["indice"]
         testo = risultato["documents"][0][i]
-
-        chunk = Chunk(testo, documento, indice)
-        risultati_finali.append((punteggio, chunk))
+        id_chunk = risultato["ids"][0][i]
+        metadati = risultato["metadatas"][0][i]
+        posizione = i + 1
+        risultati_finali.append((punteggio, id_chunk ,testo, posizione, metadati))
 
     return risultati_finali
+
+for r in cerca("Cos'è un caso d'uso?", 3):
+    print(r[3], r[1], r[4]["indice"])

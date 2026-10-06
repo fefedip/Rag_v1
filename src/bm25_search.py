@@ -24,13 +24,25 @@ for testo in dati["documents"]:
 bm25 = BM25Okapi(corpus_tokenizzati)
 
 def bm25_cerca(domanda, k):
-    domanda_tokenizzata = pulisci_e_tokenizza("Cos'è un caso d'uso?")
+    domanda_tokenizzata = pulisci_e_tokenizza(domanda)
 
     punteggi = bm25.get_scores(domanda_tokenizzata)
 
     risultati_bm25 = []
 
-    for punteggio, id_chunk, testo in zip(punteggi, dati["ids"], dati["documents"]):
-        risultati_bm25.append((punteggio, id_chunk, testo))
+    for punteggio, id_chunk, testo, metadati in zip(punteggi, dati["ids"], dati["documents"], dati["metadatas"]):
+        risultati_bm25.append((punteggio, id_chunk, testo, metadati))
 
     risultati_bm25.sort(key = lambda x: x[0], reverse = True)
+
+
+    risultati_utili = []
+
+    for posizione, (punteggio, id_chunk, testo, metadati) in enumerate(risultati_bm25[:k], start=1):
+        risultati_utili.append((punteggio, id_chunk, testo, posizione, metadati))
+
+    return risultati_utili
+
+
+for r in bm25_cerca("Cos'è un caso d'uso?", 3):
+    print(r[3], r[1], r[4]["indice"])
