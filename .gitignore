@@ -2,3 +2,5 @@
 __pycache__/
 src/embedding_copy.py
 src/leet.py
+bm25_search copy.py
+controlla_frase.py
