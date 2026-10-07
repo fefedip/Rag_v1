@@ -1,9 +1,8 @@
 from pypdf import PdfReader
 from pathlib import Path
 from chunking import chunk_text
-from chunking import Chunk
 
-def chunk_directory(path_cartella : str, chunk_size : int, overlap : int) -> list[Chunk]: 
+def chunk_directory(path_cartella : str, chunk_size : int, overlap : int): 
 
     lista_chunk = []
     

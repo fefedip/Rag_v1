@@ -32,3 +32,5 @@ for i, chunk in enumerate(chunks):
 #aggiunta a vector_store
 
 collection.add(ids=ids, embeddings=embeddings, metadatas=metadatas, documents=documents)
+
+
