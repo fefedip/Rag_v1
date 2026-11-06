@@ -27,6 +27,13 @@ def genera_risposta(domanda, contesto):
 
     dati = risposta.json()
 
+    print("\n--- METRICHE OLLAMA ---")
+    print(f"Caricamento: {dati.get('load_duration', 0) / 1e9:.3f}s")
+    print(f"Elaborazione prompt: {dati.get('prompt_eval_duration', 0) / 1e9:.3f}s")
+    print(f"Generazione: {dati.get('eval_duration', 0) / 1e9:.3f}s")
+    print(f"Token input: {dati.get('prompt_eval_count')}")
+    print(f"Token output: {dati.get('eval_count')}")
+
     return dati["message"]["content"]
 
 
