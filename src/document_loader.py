@@ -10,9 +10,17 @@ def chunk_directory(path_cartella : str, chunk_size : int, overlap : int):
     for file in cartella.glob("*.pdf"):
 
         reader = PdfReader(file)
-        testo_completo = ""
+
+        pagine = []
+
         for pagina in reader.pages:
-            testo_completo += pagina.extract_text()
+            testo = pagina.extract_text()
+
+            if testo:
+                pagine.append(testo)
+        
+        testo_completo = "\n\n".join(pagina)
+
         testo_in_chunks = chunk_text(testo_completo, file.name, chunk_size, overlap)
         lista_chunk.extend(testo_in_chunks)
 
