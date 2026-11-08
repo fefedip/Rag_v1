@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import re
 
 @dataclass
 class Chunk:
@@ -33,5 +34,68 @@ def chunk_text_paragraph(testo: str, nome_documento: str)-> list[Chunk]:
             i += 1
 
     return chunk_list
+
+def normalizza_testo(testo: str) -> str:
+    testo = testo.replace("\r\n", "\n")
+    testo = testo.replace("\r", "\n")
+
+
+    righe = testo.split("\n")
+
+    righe_pulite = []
+    for riga in righe:
+        righe_pulite.append(riga.strip())
+
+    
+
+    blocchi = []
+    blocco_corrente = ""
+
+    for riga in righe_pulite:
+
+        if riga == "":
+
+            if blocco_corrente:
+
+                blocchi.append(blocco_corrente)
+                blocco_corrente = ""
+
+        elif re.match(r"^\d+(?:\.\d+)*\s+.+$", riga):
+
+            if blocco_corrente:
+
+                blocchi.append(blocco_corrente)
+                blocco_corrente = ""
+
+            blocchi.append(riga)
+
+        elif re.match(r"^[-•*]\s+", riga):
+
+            if blocco_corrente:
+
+                blocchi.append(blocco_corrente)
+                blocco_corrente = ""
+
+            blocchi.append(riga)
+
+        else:
+
+            if blocco_corrente:
+
+                blocco_corrente += " " + riga
+
+            else: 
+
+                blocco_corrente = riga
+
+    if blocco_corrente:
+
+        blocchi.append(blocco_corrente)
+
+    testo_normalizzato = "\n".join(blocchi)
+    
+
+    return testo_normalizzato
+
 
 
