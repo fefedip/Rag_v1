@@ -34,4 +34,3 @@ def chunk_text_paragraph(testo: str, nome_documento: str)-> list[Chunk]:
 
     return chunk_list
 
-

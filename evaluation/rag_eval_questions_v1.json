@@ -1,0 +1,347 @@
+{
+  "titolo": "RAG v1 — dataset iniziale di valutazione",
+  "versione": "0.1",
+  "data": "2026-11-08",
+  "note": "Evidenze ancorate a documento/sezione, NON a ID chunk. I riferimenti L4 sono ricavati dagli estratti condivisi in chat e devono essere verificati sul PDF originale. Prima di chiamare recall@k il risultato, associare ciascuna evidenza a uno o più chunk veramente sufficienti, distinguendo supporto completo e parziale. Il set può essere ampliato e revisionato.",
+  "domande": [
+    {
+      "id": "Q01",
+      "domanda": "Qual è la differenza tra requisiti funzionali e non funzionali?",
+      "rispondibile": true,
+      "difficolta": "facile",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+          "sezione": "1.2 Requisiti: funzionali e non funzionali",
+          "contenuto_da_verificare": "Funzionali: cosa deve fare il sistema; non funzionali: come/quanto bene, con esempio di misura"
+        }
+      ],
+      "elementi_attesi": [
+        "Funzionali",
+        "Non funzionali",
+        "Differenza di misura"
+      ]
+    },
+    {
+      "id": "Q02",
+      "domanda": "Qual è la differenza tra un requisito e un vincolo di progettazione?",
+      "rispondibile": true,
+      "difficolta": "media",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+          "sezione": "1.2 Requisiti: funzionali e non funzionali",
+          "contenuto_da_verificare": "Classificazione dei requisiti"
+        },
+        {
+          "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+          "sezione": "1.3 Vincoli di progettazione (Design Constraint)",
+          "contenuto_da_verificare": "Vincoli esterni sulle scelte progettuali"
+        }
+      ],
+      "elementi_attesi": [
+        "Requisito",
+        "Vincolo esterno"
+      ]
+    },
+    {
+      "id": "Q03",
+      "domanda": "Quali sono le quattro fasi del processo ideale per arrivare al codice?",
+      "rispondibile": true,
+      "difficolta": "facile",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+          "sezione": "1.4 Il processo per arrivare al codice",
+          "contenuto_da_verificare": "Comprensione, progettazione, implementazione, test"
+        }
+      ],
+      "elementi_attesi": [
+        "Comprensione",
+        "Progettazione",
+        "Implementazione",
+        "Test"
+      ]
+    },
+    {
+      "id": "Q04",
+      "domanda": "Perché aggiungere persone a un progetto software già in ritardo può peggiorare il ritardo?",
+      "rispondibile": true,
+      "difficolta": "media",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+          "sezione": "3.6 La legge di Brooks",
+          "contenuto_da_verificare": "Costo di comunicazione, coordinamento e attività non parallelizzabili"
+        }
+      ],
+      "elementi_attesi": [
+        "Legge di Brooks",
+        "Coordinamento",
+        "Non parallelizzabilità"
+      ]
+    },
+    {
+      "id": "Q05",
+      "domanda": "Quali elementi deve definire un processo software?",
+      "rispondibile": true,
+      "difficolta": "media",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+          "sezione": "1.1 Cos’è un processo software",
+          "contenuto_da_verificare": "Attività, input/output, condizioni di ingresso/uscita, ruoli, linee guida"
+        }
+      ],
+      "elementi_attesi": [
+        "Attività",
+        "Input/output",
+        "Entry/exit conditions",
+        "Ruoli",
+        "Linee guida"
+      ]
+    },
+    {
+      "id": "Q06",
+      "domanda": "Qual è la differenza tra processo software e modello di processo software?",
+      "rispondibile": true,
+      "difficolta": "media",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+          "sezione": "1.1 Cos’è un processo software",
+          "contenuto_da_verificare": "Definizione di processo software"
+        },
+        {
+          "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+          "sezione": "1.6 Modelli di Processo Software",
+          "contenuto_da_verificare": "Definizione di modello come rappresentazione astratta"
+        }
+      ],
+      "elementi_attesi": [
+        "Processo concreto",
+        "Modello astratto"
+      ]
+    },
+    {
+      "id": "Q07",
+      "domanda": "Quali sono i limiti principali del modello a cascata (Waterfall)?",
+      "rispondibile": true,
+      "difficolta": "media",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+          "sezione": "2.4 Modello a cascata (Waterfall)",
+          "contenuto_da_verificare": "Sequenzialità, feedback tardivo, modifiche costose"
+        }
+      ],
+      "elementi_attesi": [
+        "Sequenzialità",
+        "Feedback tardivo",
+        "Costo dei cambiamenti"
+      ]
+    },
+    {
+      "id": "Q08",
+      "domanda": "In che cosa differiscono il modello Waterfall e quello incrementale?",
+      "rispondibile": true,
+      "difficolta": "difficile",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+          "sezione": "2.4 Modello a cascata (Waterfall)",
+          "contenuto_da_verificare": "Caratteristiche del waterfall"
+        },
+        {
+          "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+          "sezione": "2.6 Modello incrementale",
+          "contenuto_da_verificare": "Incrementi e release, vantaggi e limiti"
+        }
+      ],
+      "elementi_attesi": [
+        "Waterfall",
+        "Incrementi",
+        "Feedback",
+        "Trade-off"
+      ]
+    },
+    {
+      "id": "Q09",
+      "domanda": "Che cos'è l'ingegneria dei requisiti e cosa definisce?",
+      "rispondibile": true,
+      "difficolta": "facile",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L3 - Appunti e ripasso esame.pdf",
+          "sezione": "1.1 Cos'è l'ingegneria dei requisiti",
+          "contenuto_da_verificare": "Funzionalità richieste e vincoli operativi"
+        }
+      ],
+      "elementi_attesi": [
+        "Funzionalità",
+        "Vincoli"
+      ]
+    },
+    {
+      "id": "Q10",
+      "domanda": "Quali tecniche sono descritte per l'elicitazione dei requisiti?",
+      "rispondibile": true,
+      "difficolta": "media",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L3 - Appunti e ripasso esame.pdf",
+          "sezione": "2.4 Metodi di elicitazione",
+          "contenuto_da_verificare": "Metodi di raccolta tramite interviste e analisi del contesto"
+        }
+      ],
+      "elementi_attesi": [
+        "Tecniche citate nel testo",
+        "Scopo dell’elicitazione"
+      ]
+    },
+    {
+      "id": "Q11",
+      "domanda": "Che cosa significa tracciabilità dei requisiti?",
+      "rispondibile": true,
+      "difficolta": "media",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L3 - Appunti e ripasso esame.pdf",
+          "sezione": "4.5 Tracciabilità dei requisiti",
+          "contenuto_da_verificare": "Seguire i requisiti durante sviluppo e verifica"
+        }
+      ],
+      "elementi_attesi": [
+        "Legami tra requisiti e artefatti",
+        "Verifica"
+      ]
+    },
+    {
+      "id": "Q12",
+      "domanda": "A cosa serve il documento SRS nella specifica dei requisiti?",
+      "rispondibile": true,
+      "difficolta": "media",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L3 - Appunti e ripasso esame.pdf",
+          "sezione": "5.1 Specifica dei requisiti (documento SRS)",
+          "contenuto_da_verificare": "Documento di specifica dei requisiti software"
+        }
+      ],
+      "elementi_attesi": [
+        "SRS",
+        "Specificazione dei requisiti"
+      ]
+    },
+    {
+      "id": "Q13",
+      "domanda": "Che cosa sono i casi d'uso?",
+      "rispondibile": true,
+      "difficolta": "facile",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+          "sezione": "1.1 Cos'è un caso d'uso",
+          "contenuto_da_verificare": "Definizione: interazioni tra utenti e sistema, testo strutturato e modello grafico"
+        }
+      ],
+      "elementi_attesi": [
+        "Interazioni attori-sistema",
+        "Descrizione strutturata"
+      ]
+    },
+    {
+      "id": "Q14",
+      "domanda": "Quali sono i sei elementi della descrizione di un caso d'uso?",
+      "rispondibile": true,
+      "difficolta": "media",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+          "sezione": "1.1 Cos'è un caso d'uso",
+          "contenuto_da_verificare": "Nome univoco, attori, precondizioni, postcondizioni, flusso normale, flussi alternativi"
+        }
+      ],
+      "elementi_attesi": [
+        "Nome",
+        "Attori",
+        "Precondizioni",
+        "Postcondizioni",
+        "Flusso normale",
+        "Flussi alternativi"
+      ]
+    },
+    {
+      "id": "Q15",
+      "domanda": "Qual è la differenza tra le relazioni include ed extend nei casi d’uso UML?",
+      "rispondibile": true,
+      "difficolta": "difficile",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+          "sezione": "3.3 La relazione «extend»",
+          "contenuto_da_verificare": "Estensione eccezionale/opzionale, freccia verso il caso base"
+        },
+        {
+          "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+          "sezione": "3.4 La relazione «include»",
+          "contenuto_da_verificare": "Passo obbligatorio, esempio registrazione del paziente"
+        }
+      ],
+      "elementi_attesi": [
+        "Include obbligatorio",
+        "Extend opzionale/condizionale"
+      ]
+    },
+    {
+      "id": "Q16",
+      "domanda": "Qual è la differenza grafica tra include ed extend nei diagrammi dei casi d’uso?",
+      "rispondibile": true,
+      "difficolta": "media",
+      "evidenze": [
+        {
+          "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+          "sezione": "Sezione 3 — Diagrammi dei casi d’uso / Domande di autoverifica",
+          "contenuto_da_verificare": "Frecce tratteggiate aperte, distinzione nelle etichette"
+        }
+      ],
+      "elementi_attesi": [
+        "Linea tratteggiata",
+        "Freccia aperta",
+        "Etichette differenti"
+      ]
+    },
+    {
+      "id": "Q17",
+      "domanda": "Quali furono le principali cause della Rivoluzione francese?",
+      "rispondibile": false,
+      "difficolta": "fuori_contesto",
+      "evidenze": [],
+      "elementi_attesi": []
+    },
+    {
+      "id": "Q18",
+      "domanda": "Come si calcola la distanza fra la Terra e Marte in un dato giorno?",
+      "rispondibile": false,
+      "difficolta": "fuori_contesto",
+      "evidenze": [],
+      "elementi_attesi": []
+    },
+    {
+      "id": "Q19",
+      "domanda": "Quali sono i principali sintomi della carenza di vitamina B12?",
+      "rispondibile": false,
+      "difficolta": "fuori_contesto",
+      "evidenze": [],
+      "elementi_attesi": []
+    },
+    {
+      "id": "Q20",
+      "domanda": "Chi ha vinto il campionato mondiale di Formula 1 del 2025?",
+      "rispondibile": false,
+      "difficolta": "fuori_contesto",
+      "evidenze": [],
+      "elementi_attesi": []
+    }
+  ]
+}
