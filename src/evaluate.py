@@ -1,17 +1,111 @@
+"""Valutazione del retrieval del RAG.
+
+Da lanciare dalla radice del progetto (serve per il percorso relativo di vector_store/):
+
+    python src/evaluate.py --check                 # controlla solo il dataset contro i PDF
+    python src/evaluate.py                         # valuta la pipeline (nome run: baseline)
+    python src/evaluate.py --nome ricorsivo        # etichetta il run, utile per confrontare chunker
+
+Il formato del dataset e' descritto in eval_metrics.py.
+"""
+import argparse
 import json
-from hybrid_search import fondi_rrf
-from reranker import reranker
-from reranker import filtra_risultati
-from llm_client import genera_risposta
+import sys
+from datetime import datetime
+from pathlib import Path
 
-with open("rag_eval_questions_v1.json", "r", encoding="utf-8") as f:
-    dataset = json.load(f)
+from eval_metrics import STADI, riassumi, valida_dataset, valuta
 
-for elemento in dataset:
-
-    domanda = elemento["domanda"]
-
-risultati_ibrida = fondi_rrf(domanda, 20)
+ROOT = Path(__file__).resolve().parent.parent
+DATASET_PATH = ROOT / "evaluation" / "questions.json"
+OUTPUT_DIR = ROOT / "evaluation" / "results"
+CARTELLA_PDF = ROOT / "data" / "ingegneria_software"
+SOGLIA = 0  # stessa soglia del filtro usato in rag_pipeline.py
 
 
-git 
+def leggi_pdf(cartella):
+    """{nome_file: testo} per ogni PDF della cartella, con la stessa estrazione di document_loader."""
+    from pypdf import PdfReader
+
+    testi = {}
+    for file in sorted(Path(cartella).glob("*.pdf")):
+        reader = PdfReader(file)
+        testi[file.name] = "\n".join((pagina.extract_text() or "") for pagina in reader.pages)
+    return testi
+
+
+def _a_dict(chunk):
+    """Dalla tupla (punteggio, id, testo, posizione, metadati) al dizionario usato da eval_metrics."""
+    return {"id": chunk[1], "testo": chunk[2], "documento": chunk[4]["documento"]}
+
+
+def pipeline_reale(domanda):
+    """Hybrid (top 20) -> reranker (top 5) -> filtro: gli stessi passi di rag_pipeline.py, senza LLM."""
+    from hybrid_search import fondi_rrf
+    from reranker import filtra_risultati, reranker
+
+    ibrida = fondi_rrf(domanda, 20)
+    riordinati = reranker(domanda, ibrida, 5)
+    filtrati = filtra_risultati(riordinati, SOGLIA, 5)
+    return {
+        "hybrid": [_a_dict(c) for c in ibrida],
+        "reranker": [_a_dict(c) for c in riordinati],
+        "filtro": [_a_dict(c) for c in filtrati],
+    }
+
+
+def stampa_riassunto(riassunto):
+    print(f"\nDomande rispondibili: {riassunto['n_rispondibili']} | "
+          f"non rispondibili: {riassunto['n_non_rispondibili']}")
+    if riassunto["metriche"]:
+        print(f"\n{'stadio':<10}{'k':>3}{'recall':>9}{'hit':>7}")
+        for stadio, k in STADI:
+            m = riassunto["metriche"][f"{stadio}@{k}"]
+            print(f"{stadio:<10}{k:>3}{m['recall']:>9.2f}{m['hit']:>7.2f}")
+    print(f"\nRifiuti sbagliati (rispondibili con 0 chunk dopo il filtro): "
+          f"{riassunto['rifiuti_sbagliati']}/{riassunto['n_rispondibili']}")
+    print(f"Rifiuti corretti (non rispondibili con 0 chunk dopo il filtro): "
+          f"{riassunto['rifiuti_corretti']}/{riassunto['n_non_rispondibili']}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Valuta il retrieval del RAG sul dataset di domande.")
+    parser.add_argument("--dataset", type=Path, default=DATASET_PATH)
+    parser.add_argument("--check", action="store_true", help="valida solo il dataset contro i PDF, poi esce")
+    parser.add_argument("--nome", default="baseline", help="etichetta del run (finisce nel nome del file)")
+    args = parser.parse_args()
+
+    if not args.dataset.exists():
+        sys.exit(f"Dataset non trovato: {args.dataset}")
+    domande = json.loads(args.dataset.read_text(encoding="utf-8"))
+
+    problemi = valida_dataset(domande, leggi_pdf(CARTELLA_PDF))
+    if problemi:
+        print("Il dataset ha dei problemi:")
+        for p in problemi:
+            print(f"  - {p}")
+        sys.exit(1)
+    print(f"Dataset ok: {len(domande)} domande.")
+    if args.check:
+        return
+
+    risultati = valuta(domande, pipeline_reale)
+    riassunto = riassumi(risultati)
+    stampa_riassunto(riassunto)
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    ora = datetime.now().strftime("%Y%m%d_%H%M%S")
+    percorso = OUTPUT_DIR / f"{args.nome}_{ora}.json"
+    payload = {
+        "nome": args.nome,
+        "creato_il": datetime.now().isoformat(timespec="seconds"),
+        "soglia": SOGLIA,
+        "riassunto": riassunto,
+        "dettaglio": risultati,
+    }
+    percorso.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\nSalvato: {percorso}")
+
+
+if __name__ == "__main__":
+    main()
