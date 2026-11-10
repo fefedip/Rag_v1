@@ -69,6 +69,35 @@ def test_recall_senza_evidenze_e_un_errore():
         recall_at_k(CHUNKS, [], 5)
 
 
+# ---------------------------------------------------------------- alternative (stesso fatto in piu' punti)
+
+EV_CON_ALT = {
+    "documento": "L2.pdf", "frase": "frase che non compare in nessun chunk",
+    "alternative": [{"documento": "L1.pdf", "frase": "diagramma UML mostra include ed extend"}],
+}
+
+
+def test_fatto_trovato_tramite_una_alternativa():
+    assert recall_at_k([A1], [EV_CON_ALT], 1) == 1.0          # A1 contiene l'alternativa
+
+
+def test_fatto_con_alternative_conta_una_volta_sola():
+    # EV0 e EV_CON_ALT sono 2 fatti; A0 soddisfa EV0 e A1 soddisfa EV_CON_ALT
+    assert recall_at_k([A0], [EV0, EV_CON_ALT], 1) == 0.5
+    assert recall_at_k([A0, A1], [EV0, EV_CON_ALT], 2) == 1.0
+
+
+def test_fatto_non_trovato_se_nessuna_posizione_compare():
+    assert recall_at_k([A0], [EV_CON_ALT], 1) == 0.0
+
+
+def test_la_validazione_controlla_anche_le_alternative():
+    ev = {"documento": "L1.pdf", "frase": "descrivono le interazioni tra utenti e sistema",
+          "alternative": [{"documento": "L1.pdf", "frase": "questa alternativa non esiste nel documento"}]}
+    problemi = valida_dataset([_domanda(evidenze=[ev])], TESTI)
+    assert len(problemi) == 1 and "non trovata" in problemi[0]
+
+
 # ---------------------------------------------------------------- validazione dataset
 
 TESTI = {"L1.pdf": "I casi d'uso descrivono le interazioni tra utenti e sistema. "

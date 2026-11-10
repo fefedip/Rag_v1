@@ -21,6 +21,13 @@ FORMATO DEL DATASET (evaluation/questions.json): lista di oggetti
 - Perche' max 100 caratteri: con chunking fixed-size e overlap 100, una frase lunga
   al massimo quanto l'overlap sta (circa) per intero in almeno un chunk, quindi
   non puo' "sparire" tagliata a meta' tra due chunk.
+- Ogni evidenza e' un FATTO necessario alla risposta. Se lo stesso fatto e' scritto in piu'
+  punti (corpo della lezione, riepilogo, risposte di autoverifica) si elencano le altre
+  posizioni in "alternative": il fatto conta come trovato se ne compare UNA qualsiasi.
+  Senza questo, recuperare il riepilogo invece del paragrafo verrebbe contato come errore.
+
+      {"documento": "L4.pdf", "frase": "...",
+       "alternative": [{"documento": "L4.pdf", "frase": "..."}]}
 
 Un chunk, dentro questo modulo, e' un dizionario: {"id": ..., "testo": ..., "documento": ...}.
 """
@@ -58,14 +65,17 @@ def chunk_contiene_evidenza(chunk, evidenza):
     return normalizza(evidenza["frase"]) in normalizza(chunk["testo"])
 
 
+def luoghi(evidenza):
+    """Tutte le posizioni equivalenti di un fatto: quella principale + le alternative."""
+    return [evidenza] + evidenza.get("alternative", [])
+
+
 def evidenze_trovate(chunks, evidenze):
-    """Insieme degli indici delle evidenze coperte da almeno un chunk della lista."""
+    """Insieme degli indici dei fatti coperti da almeno un chunk della lista (in una posizione qualsiasi)."""
     trovate = set()
     for i, evidenza in enumerate(evidenze):
-        for chunk in chunks:
-            if chunk_contiene_evidenza(chunk, evidenza):
-                trovate.add(i)
-                break
+        if any(chunk_contiene_evidenza(chunk, luogo) for luogo in luoghi(evidenza) for chunk in chunks):
+            trovate.add(i)
     return trovate
 
 
@@ -116,19 +126,51 @@ def valida_dataset(domande, testi_documenti):
             problemi.append(f"{qid}: non rispondibile ma ha evidenze")
 
         for ev in d["evidenze"]:
-            nome = ev.get("documento")
-            frase = ev.get("frase", "")
-            if nome not in testi_norm:
-                problemi.append(f"{qid}: documento sconosciuto '{nome}'")
+            if not isinstance(ev.get("alternative", []), list):
+                problemi.append(f"{qid}: 'alternative' deve essere una lista")
                 continue
-            if len(frase) > MAX_LUNGHEZZA_FRASE:
-                problemi.append(f"{qid}: frase piu' lunga di {MAX_LUNGHEZZA_FRASE} caratteri")
-            frase_norm = normalizza(frase)
-            if len(frase_norm) < MIN_CARATTERI_UTILI:
-                problemi.append(f"{qid}: frase troppo corta/generica: '{frase}'")
-            elif frase_norm not in testi_norm[nome]:
-                problemi.append(f"{qid}: frase non trovata in '{nome}': '{frase}'")
+            for luogo in luoghi(ev):
+                nome = luogo.get("documento")
+                frase = luogo.get("frase", "")
+                if nome not in testi_norm:
+                    problemi.append(f"{qid}: documento sconosciuto '{nome}'")
+                    continue
+                if len(frase) > MAX_LUNGHEZZA_FRASE:
+                    problemi.append(f"{qid}: frase piu' lunga di {MAX_LUNGHEZZA_FRASE} caratteri: '{frase}'")
+                frase_norm = normalizza(frase)
+                if len(frase_norm) < MIN_CARATTERI_UTILI:
+                    problemi.append(f"{qid}: frase troppo corta/generica: '{frase}'")
+                elif frase_norm not in testi_norm[nome]:
+                    problemi.append(f"{qid}: frase non trovata in '{nome}': '{frase}'")
     return problemi
+
+
+# ---------------------------------------------------------------- analisi degli errori
+
+def tabella_dettaglio(ibrida, riordinati, evidenze, soglia, anteprima=90, k_reranker=5):
+    """Testo per capire cosa e' successo su UNA domanda.
+
+    ibrida: i 20 candidati nell'ordine dell'hybrid.
+    riordinati: gli stessi 20 nell'ordine del reranker, ognuno con il suo "score".
+    Per ogni chunk mostra la posizione al reranker, quella all'hybrid, lo score e se
+    contiene un fatto atteso ("* fatto N"). Due righe tratteggiate segnano dove finiscono
+    i primi k_reranker e da dove il filtro scarta per soglia.
+    """
+    rank_ibrida = {c["id"]: i for i, c in enumerate(ibrida, start=1)}
+    righe = [f"{'rer':>4} {'hyb':>4} {'score':>8}  {'rilevante':<11} chunk"]
+    soglia_segnata = False
+    for i, c in enumerate(riordinati, start=1):
+        if i == k_reranker + 1:
+            righe.append("-" * 25 + f" fine dei primi {k_reranker} del reranker " + "-" * 25)
+        if not soglia_segnata and c["score"] < soglia:
+            righe.append("-" * 25 + f" soglia {soglia}: il filtro scarta da qui in giu' " + "-" * 25)
+            soglia_segnata = True
+        fatti = [str(n) for n, ev in enumerate(evidenze, start=1)
+                 if any(chunk_contiene_evidenza(c, luogo) for luogo in luoghi(ev))]
+        marcatore = f"* fatto {','.join(fatti)}" if fatti else ""
+        testo = " ".join(c["testo"].split())[:anteprima]
+        righe.append(f"{i:>4} {rank_ibrida.get(c['id'], '-'):>4} {c['score']:>8.2f}  {marcatore:<11} {testo}")
+    return "\n".join(righe)
 
 
 # ---------------------------------------------------------------- esecuzione e riassunto

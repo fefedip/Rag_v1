@@ -1,0 +1,279 @@
+[
+  {
+    "id": "q01",
+    "domanda": "Che cosa sono i casi d'uso?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+        "frase": "modo di descrivere le interazioni tra utenti e sistema"
+      }
+    ]
+  },
+  {
+    "id": "q02",
+    "domanda": "Qual è la differenza tra include ed extend nei diagrammi UML?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+        "frase": "Le relazioni «extend» rappresentano casi eccezionali o raramente invocati",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+            "frase": "B estende A quando, al verificarsi di determinate condizioni (quindi non sempre)"
+          },
+          {
+            "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+            "frase": "«extend» = eccezione facoltativa"
+          },
+          {
+            "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+            "frase": "solo al verificarsi di determinate condizioni, l'esecuzione del caso base"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+        "frase": "A include B quando l'esecuzione di A comporta sempre anche l'esecuzione di B",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+            "frase": "«include» = passo obbligatorio"
+          },
+          {
+            "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+            "frase": "comporta sempre anche l'esecuzione del caso incluso"
+          },
+          {
+            "documento": "Ingegneria del Software - L4 - Appunti e ripasso esame.pdf",
+            "frase": "La relazione «include» indica che un caso d'uso è un passo di un altro caso d'uso"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q03",
+    "domanda": "Quando conviene usare il modello a cascata?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "Progetti di grandi dimensioni, sviluppati da team altrettanto grandi",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "Waterfall: progetti grandi, con team grandi, requisiti stabili"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "requisiti stabili, verifica formale, grandi team"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "Progetti in cui i requisiti non cambiano nel tempo",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "Waterfall: progetti grandi, con team grandi, requisiti stabili"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "requisiti stabili, verifica formale, grandi team"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q04",
+    "domanda": "Come si ripartisce il costo di un sistema software tra le varie attività?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "Il rilascio e la manutenzione, da soli, pesano quanto tutte le altre fasi messe insieme",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "implementazione e testing 30%, rilascio e manutenzione 40%"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q05",
+    "domanda": "Perché aggiungere persone a un progetto software in ritardo lo ritarda ancora di più?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+        "frase": "il costo di comunicazione supera il contributo produttivo della nuova risorsa",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "lo ritarda ulteriormente, perché il costo di comunicazione supera il beneficio"
+          },
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "il tempo consumato a spiegare il contesto ai nuovi arrivati e a coordinare il lavoro"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q06",
+    "domanda": "In cosa si differenziano requisiti funzionali e non funzionali nel modo in cui si misurano?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+        "frase": "un requisito funzionale o è implementato o non lo è",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "I funzionali si misurano in modo booleano (soddisfatto/non soddisfatto"
+          },
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "Scala continua: più o meno soddisfatto"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q07",
+    "domanda": "Se una precondizione non è soddisfatta, di chi è la responsabilità del fallimento?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L6 - Appunti e ripasso esame.pdf",
+        "frase": "il fallimento risultante è responsabilità del client",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L6 - Appunti e ripasso esame.pdf",
+            "frase": "precondizione violata o invariante violata all'inizio = colpa del client"
+          },
+          {
+            "documento": "Ingegneria del Software - L6 - Appunti e ripasso esame.pdf",
+            "frase": "Nel primo caso la colpa è del client, perché ha violato la precondizione di pop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q08",
+    "domanda": "Le invarianti di una struttura dati devono valere in ogni istante dell'esecuzione?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L6 - Appunti e ripasso esame.pdf",
+        "frase": "È necessario che siano verificate all'inizio dell'operazione e alla fine dell'operazione",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L6 - Appunti e ripasso esame.pdf",
+            "frase": "devono essere verificate all'inizio e alla fine di ogni operazione, ma non necessariamente"
+          },
+          {
+            "documento": "Ingegneria del Software - L6 - Appunti e ripasso esame.pdf",
+            "frase": "devono valere a inizio/fine operazione, non necessariamente negli istanti intermedi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q09",
+    "domanda": "Qual è il tipo di accoppiamento peggiore tra due moduli?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L9 - Appunti e ripasso esame.pdf",
+        "frase": "Accoppiamento per contenuti (Content coupling) — il peggiore",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L9 - Appunti e ripasso esame.pdf",
+            "frase": "in alto il livello peggiore (per contenuti), in basso il migliore (nessuno)"
+          },
+          {
+            "documento": "Ingegneria del Software - L9 - Appunti e ripasso esame.pdf",
+            "frase": "Accoppiamento (dal peggiore al migliore) → per contenuti (accesso a ciò che è interno)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "domanda": "Che cos'è lo stile architetturale pipeline?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L8 - Appunti e ripasso esame-1.pdf",
+        "frase": "Architettura incentrata sui dati, strutturata sul modo in cui i dati fluiscono",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L8 - Appunti e ripasso esame-1.pdf",
+            "frase": "Per questo si chiama anche pipe-and-filter (tubi e filtri)"
+          },
+          {
+            "documento": "Ingegneria del Software - L8 - Appunti e ripasso esame-1.pdf",
+            "frase": "È costituita da una serie di processi collegati da «pipes»"
+          },
+          {
+            "documento": "Ingegneria del Software - L8 - Appunti e ripasso esame-1.pdf",
+            "frase": "Pipeline (data source, pipe, filtri, data sink"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q11",
+    "domanda": "A cosa serve Doxygen?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L7 - Appunti e ripasso esame.pdf",
+        "frase": "Doxygen è uno strumento molto utilizzato per generare documentazione dal codice sorgente",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L7 - Appunti e ripasso esame.pdf",
+            "frase": "generano documentazione (HTML, PDF, XML, ...) a partire da commenti annotati"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q12",
+    "domanda": "Quali furono le cause della Rivoluzione francese?",
+    "rispondibile": false,
+    "evidenze": []
+  },
+  {
+    "id": "q13",
+    "domanda": "Come si addestra una rete neurale convoluzionale?",
+    "rispondibile": false,
+    "evidenze": []
+  },
+  {
+    "id": "q14",
+    "domanda": "Come funziona il framework Scrum e quali ruoli prevede?",
+    "rispondibile": false,
+    "evidenze": []
+  },
+  {
+    "id": "q15",
+    "domanda": "Come si calcola la complessità ciclomatica di McCabe?",
+    "rispondibile": false,
+    "evidenze": []
+  }
+]
