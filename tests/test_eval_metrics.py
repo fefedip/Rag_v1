@@ -6,6 +6,7 @@ from eval_metrics import (
     normalizza,
     recall_at_k,
     riassumi,
+    tabella_dettaglio,
     valida_dataset,
     valuta,
 )

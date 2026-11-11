@@ -5,6 +5,7 @@ Da lanciare dalla radice del progetto (serve per il percorso relativo di vector_
     python src/evaluate.py --check                 # controlla solo il dataset contro i PDF
     python src/evaluate.py                         # valuta la pipeline (nome run: baseline)
     python src/evaluate.py --nome ricorsivo        # etichetta il run, utile per confrontare chunker
+    python src/evaluate.py --dettaglio q09         # analisi errori: i 20 candidati di UNA domanda, con score
 
 Il formato del dataset e' descritto in eval_metrics.py.
 """
@@ -14,7 +15,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from eval_metrics import STADI, riassumi, valida_dataset, valuta
+from eval_metrics import STADI, riassumi, tabella_dettaglio, valida_dataset, valuta
 
 ROOT = Path(__file__).resolve().parent.parent
 DATASET_PATH = ROOT / "evaluation" / "questions.json"
@@ -36,7 +37,17 @@ def leggi_pdf(cartella):
 
 def _a_dict(chunk):
     """Dalla tupla (punteggio, id, testo, posizione, metadati) al dizionario usato da eval_metrics."""
-    return {"id": chunk[1], "testo": chunk[2], "documento": chunk[4]["documento"]}
+    return {"id": chunk[1], "testo": chunk[2], "documento": chunk[4]["documento"], "score": float(chunk[0])}
+
+
+def candidati_completi(domanda):
+    """I 20 candidati dell'hybrid e gli stessi 20 riordinati dal reranker (con score), per l'analisi errori."""
+    from hybrid_search import fondi_rrf
+    from reranker import reranker
+
+    ibrida = fondi_rrf(domanda, 20)
+    riordinati = reranker(domanda, ibrida, 20)
+    return [_a_dict(c) for c in ibrida], [_a_dict(c) for c in riordinati]
 
 
 def pipeline_reale(domanda):
@@ -73,20 +84,38 @@ def main():
     parser.add_argument("--dataset", type=Path, default=DATASET_PATH)
     parser.add_argument("--check", action="store_true", help="valida solo il dataset contro i PDF, poi esce")
     parser.add_argument("--nome", default="baseline", help="etichetta del run (finisce nel nome del file)")
+    parser.add_argument("--dettaglio", metavar="ID", help="mostra i 20 candidati di una domanda (es. q09) e esce")
     args = parser.parse_args()
 
     if not args.dataset.exists():
         sys.exit(f"Dataset non trovato: {args.dataset}")
     domande = json.loads(args.dataset.read_text(encoding="utf-8"))
 
-    problemi = valida_dataset(domande, leggi_pdf(CARTELLA_PDF))
+    testi = leggi_pdf(CARTELLA_PDF)
+    problemi = valida_dataset(domande, testi)
     if problemi:
         print("Il dataset ha dei problemi:")
         for p in problemi:
             print(f"  - {p}")
+        if any("sconosciuto" in p for p in problemi):
+            print(f"\nDocumenti trovati in {CARTELLA_PDF}:")
+            for nome in testi:
+                print(f"  {nome}")
         sys.exit(1)
     print(f"Dataset ok: {len(domande)} domande.")
     if args.check:
+        return
+
+    if args.dettaglio:
+        domanda = next((d for d in domande if d["id"] == args.dettaglio), None)
+        if domanda is None:
+            sys.exit(f"Nessuna domanda con id {args.dettaglio}")
+        ibrida, riordinati = candidati_completi(domanda["domanda"])
+        print(f"\n{domanda['id']}: {domanda['domanda']}")
+        for n, ev in enumerate(domanda["evidenze"], start=1):
+            print(f"  fatto {n}: {ev['frase']}")
+        print()
+        print(tabella_dettaglio(ibrida, riordinati, domanda["evidenze"], SOGLIA))
         return
 
     risultati = valuta(domande, pipeline_reale)
