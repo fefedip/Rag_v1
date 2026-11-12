@@ -1,0 +1,1020 @@
+{
+  "nome": "baseline_v11b",
+  "creato_il": "2026-11-12T18:34:33",
+  "soglia": 0,
+  "riassunto": {
+    "n_rispondibili": 11,
+    "n_non_rispondibili": 4,
+    "rifiuti_sbagliati": 1,
+    "rifiuti_corretti": 4,
+    "metriche": {
+      "hybrid@5": {
+        "recall": 0.7272727272727273,
+        "hit": 0.7272727272727273
+      },
+      "hybrid@10": {
+        "recall": 0.9090909090909091,
+        "hit": 0.9090909090909091
+      },
+      "hybrid@20": {
+        "recall": 0.9545454545454546,
+        "hit": 1.0
+      },
+      "reranker@1": {
+        "recall": 0.6363636363636364,
+        "hit": 0.6363636363636364
+      },
+      "reranker@3": {
+        "recall": 0.7272727272727273,
+        "hit": 0.7272727272727273
+      },
+      "reranker@5": {
+        "recall": 0.7727272727272727,
+        "hit": 0.8181818181818182
+      },
+      "filtro@5": {
+        "recall": 0.6818181818181818,
+        "hit": 0.7272727272727273
+      }
+    }
+  },
+  "dettaglio": [
+    {
+      "id": "q01",
+      "domanda": "Che cosa sono i casi d'uso?",
+      "rispondibile": true,
+      "chunk_dopo_filtro": 5,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_20",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_19",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_10",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_39",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_3",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_49",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_1",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_38",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_52",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_48",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_22",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_52",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_0",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_44",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_9",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_46",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_140",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_2",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_47"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_3",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_20",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_52",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_48",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_10"
+        ],
+        "filtro": [
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_3",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_20",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_52",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_48",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_10"
+        ]
+      },
+      "score_top1": 6.539373874664307,
+      "metriche": {
+        "hybrid@5": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "hybrid@10": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@20": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@1": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@3": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "filtro@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        }
+      },
+      "evidenze_perse_hybrid20": []
+    },
+    {
+      "id": "q02",
+      "domanda": "Qual è la differenza tra include ed extend nei diagrammi UML?",
+      "rispondibile": true,
+      "chunk_dopo_filtro": 5,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_50",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_2",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_54",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_1",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_15",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_103",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_37",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_42",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_51",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_36",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_43",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_16",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_0",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_41",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_24",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_23",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_122",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_38",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_55"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_38",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_54",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_50",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_23"
+        ],
+        "filtro": [
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_38",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_54",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_50",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_23"
+        ]
+      },
+      "score_top1": 0.6931293606758118,
+      "metriche": {
+        "hybrid@5": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "hybrid@10": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "hybrid@20": {
+          "recall": 0.5,
+          "hit": 1.0
+        },
+        "reranker@1": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "reranker@3": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "reranker@5": {
+          "recall": 0.5,
+          "hit": 1.0
+        },
+        "filtro@5": {
+          "recall": 0.5,
+          "hit": 1.0
+        }
+      },
+      "evidenze_perse_hybrid20": [
+        "Le relazioni «extend» rappresentano casi eccezionali o raramente invocati"
+      ]
+    },
+    {
+      "id": "q03",
+      "domanda": "Quando conviene usare il modello a cascata?",
+      "rispondibile": true,
+      "chunk_dopo_filtro": 0,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_61",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_29",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_60",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_2",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_1",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_18",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_29",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_39",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_1",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_44",
+          "Ingegneria_del_Software_-_L4_-_Appunti_e_ripasso_esame.pdf_28",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_63",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_58",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_17",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_59",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_33",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_74",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_75",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_35",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_61"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_61",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_29",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_33",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_17",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_39"
+        ],
+        "filtro": []
+      },
+      "score_top1": -2.626734972000122,
+      "metriche": {
+        "hybrid@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@10": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@20": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@1": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@3": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "filtro@5": {
+          "recall": 0.0,
+          "hit": 0.0
+        }
+      },
+      "evidenze_perse_hybrid20": []
+    },
+    {
+      "id": "q04",
+      "domanda": "Come si ripartisce il costo di un sistema software tra le varie attività?",
+      "rispondibile": true,
+      "chunk_dopo_filtro": 2,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_60",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_27",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_30",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_45",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_44",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_1",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_41",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_28",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_63",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_28",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_24",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_47",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_74",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_58",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_129",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_42",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_48",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_37",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_4"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_60",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_27",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_28",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_45",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_37"
+        ],
+        "filtro": [
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_60",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_27"
+        ]
+      },
+      "score_top1": 10.710997581481934,
+      "metriche": {
+        "hybrid@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@10": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@20": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@1": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@3": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "filtro@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        }
+      },
+      "evidenze_perse_hybrid20": []
+    },
+    {
+      "id": "q05",
+      "domanda": "Perché aggiungere persone a un progetto software in ritardo lo ritarda ancora di più?",
+      "rispondibile": true,
+      "chunk_dopo_filtro": 5,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_58",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_57",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_47",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_65",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_44",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_30",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_64",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_12",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_48",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_13",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_63",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_42",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_19",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_45",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_10",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_18",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_31",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_29",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_46"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_58",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_65",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_57",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_44",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_47"
+        ],
+        "filtro": [
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_58",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_65",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_57",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_44",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_47"
+        ]
+      },
+      "score_top1": 10.612000465393066,
+      "metriche": {
+        "hybrid@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@10": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@20": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@1": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@3": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "filtro@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        }
+      },
+      "evidenze_perse_hybrid20": []
+    },
+    {
+      "id": "q06",
+      "domanda": "In cosa si differenziano requisiti funzionali e non funzionali nel modo in cui si misurano?",
+      "rispondibile": true,
+      "chunk_dopo_filtro": 5,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_59",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_74",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_7",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_25",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_35",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_19",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_7",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_6",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_136",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_123",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_36",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_24",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_55",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_2",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_18",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_130",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_135",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_125",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_66",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_58"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_59",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_74",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_25",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_55",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_7"
+        ],
+        "filtro": [
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_59",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_74",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_25",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_55",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_7"
+        ]
+      },
+      "score_top1": 10.317898750305176,
+      "metriche": {
+        "hybrid@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@10": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@20": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@1": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@3": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "filtro@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        }
+      },
+      "evidenze_perse_hybrid20": []
+    },
+    {
+      "id": "q07",
+      "domanda": "Se una precondizione non è soddisfatta, di chi è la responsabilità del fallimento?",
+      "rispondibile": true,
+      "chunk_dopo_filtro": 2,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_57",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_94",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_55",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_95",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_80",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_66",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_58",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_17",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_78",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_33",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_10",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_66",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_10",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_59",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_39",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_19",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_88",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_5",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_54"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_57",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_94",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_95",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_39"
+        ],
+        "filtro": [
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_57"
+        ]
+      },
+      "score_top1": 9.707301139831543,
+      "metriche": {
+        "hybrid@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@10": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@20": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@1": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@3": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "filtro@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        }
+      },
+      "evidenze_perse_hybrid20": []
+    },
+    {
+      "id": "q08",
+      "domanda": "Le invarianti di una struttura dati devono valere in ogni istante dell'esecuzione?",
+      "rispondibile": true,
+      "chunk_dopo_filtro": 5,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_47",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_92",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_46",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_48",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_91",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_43",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_45",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_44",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_49",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_93",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_90",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_72",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_11",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_80",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_71",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_59",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_79",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_50",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_76",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_75"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_92",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_48",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_47",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_49",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_44"
+        ],
+        "filtro": [
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_92",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_48",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_47",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_49",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_44"
+        ]
+      },
+      "score_top1": 9.735501289367676,
+      "metriche": {
+        "hybrid@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@10": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@20": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@1": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "reranker@3": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "filtro@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        }
+      },
+      "evidenze_perse_hybrid20": []
+    },
+    {
+      "id": "q09",
+      "domanda": "Qual è il tipo di accoppiamento peggiore tra due moduli?",
+      "rispondibile": true,
+      "chunk_dopo_filtro": 3,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_69",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_68",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_114",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_30",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_72",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_29",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_122",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_51",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_82",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_52",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_67",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_31",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_118",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_107",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_120",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_34",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_106",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_1",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_119",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_21"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_69",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_118",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_30",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_114",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_72"
+        ],
+        "filtro": [
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_69",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_118",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_30"
+        ]
+      },
+      "score_top1": 0.8238093852996826,
+      "metriche": {
+        "hybrid@5": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "hybrid@10": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@20": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@1": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "reranker@3": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "reranker@5": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "filtro@5": {
+          "recall": 0.0,
+          "hit": 0.0
+        }
+      },
+      "evidenze_perse_hybrid20": []
+    },
+    {
+      "id": "q10",
+      "domanda": "Che cos'è lo stile architetturale pipeline?",
+      "rispondibile": true,
+      "chunk_dopo_filtro": 5,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_142",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_59",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_91",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_2",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_60",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_57",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_143",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_90",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_127",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_52",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_54",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_71",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_56",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_40",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_141",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_39",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_63",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_46",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_62",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_58"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_60",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_143",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_142",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_59",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_127"
+        ],
+        "filtro": [
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_60",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_143",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_142",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_59",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_127"
+        ]
+      },
+      "score_top1": 7.625724792480469,
+      "metriche": {
+        "hybrid@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@10": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@20": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@1": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@3": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "filtro@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        }
+      },
+      "evidenze_perse_hybrid20": []
+    },
+    {
+      "id": "q11",
+      "domanda": "A cosa serve Doxygen?",
+      "rispondibile": true,
+      "chunk_dopo_filtro": 2,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_83",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_69",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_82",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_85",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_64",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_80",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_2",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_47",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_52",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_81",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_60",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_78",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_26",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_62",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_86",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_49",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_84",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_51",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_2"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_82",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_81",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_86",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_62",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_80"
+        ],
+        "filtro": [
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_82",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_81"
+        ]
+      },
+      "score_top1": 3.270138740539551,
+      "metriche": {
+        "hybrid@5": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@10": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "hybrid@20": {
+          "recall": 1.0,
+          "hit": 1.0
+        },
+        "reranker@1": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "reranker@3": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "reranker@5": {
+          "recall": 0.0,
+          "hit": 0.0
+        },
+        "filtro@5": {
+          "recall": 0.0,
+          "hit": 0.0
+        }
+      },
+      "evidenze_perse_hybrid20": []
+    },
+    {
+      "id": "q12",
+      "domanda": "Quali furono le cause della Rivoluzione francese?",
+      "rispondibile": false,
+      "chunk_dopo_filtro": 0,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_34",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_35",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_37",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_36",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_2",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_66",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_75",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_69",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_79",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_102",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_129",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_18",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_103",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_46",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_26",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_65",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_61",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_5",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_62",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_77"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_35",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_37",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_36",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_34",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_46"
+        ],
+        "filtro": []
+      },
+      "score_top1": -3.708812952041626
+    },
+    {
+      "id": "q13",
+      "domanda": "Come si addestra una rete neurale convoluzionale?",
+      "rispondibile": false,
+      "chunk_dopo_filtro": 0,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_68",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_146",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_101",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_128",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_46",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_88",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_140",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_87",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_5",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_119",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_107",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_86",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_96",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_2",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_122",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_78",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_70",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_119",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_129",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_17"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_68",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_101",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_107",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_128",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_78"
+        ],
+        "filtro": []
+      },
+      "score_top1": -4.573795795440674
+    },
+    {
+      "id": "q14",
+      "domanda": "Come funziona il framework Scrum e quali ruoli prevede?",
+      "rispondibile": false,
+      "chunk_dopo_filtro": 0,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_6",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_7",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_29",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_5",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_129",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_59",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_102",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_50",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_31",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_69",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_10",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_51",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_1",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_75",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_12",
+          "Ingegneria_del_Software_-_L8_-_Appunti_e_ripasso_esame-1.pdf_130",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_15",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_1",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_43"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_29",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_15",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_43",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_51",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_7"
+        ],
+        "filtro": []
+      },
+      "score_top1": -3.178710699081421
+    },
+    {
+      "id": "q15",
+      "domanda": "Come si calcola la complessità ciclomatica di McCabe?",
+      "rispondibile": false,
+      "chunk_dopo_filtro": 0,
+      "id_chunk": {
+        "hybrid": [
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_63",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_17",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_24",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_42",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_62",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L3_-_Appunti_e_ripasso_esame.pdf_43",
+          "Ingegneria_del_Software_-_L2_-_Appunti_e_ripasso_esame.pdf_41",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_29",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_1",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_30",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_21",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_28",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_16",
+          "Ingegneria_del_Software_-_L7_-_Appunti_e_ripasso_esame.pdf_39",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_2",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_14",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_25",
+          "Ingegneria_del_Software_-_L6_-_Appunti_e_ripasso_esame.pdf_55",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_20"
+        ],
+        "reranker": [
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_56",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_29",
+          "Ingegneria_del_Software_-_L9_-_Appunti_e_ripasso_esame.pdf_14",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_20",
+          "Ingegneria_del_Software_-_L1_-_Appunti_e_ripasso_esame.pdf_25"
+        ],
+        "filtro": []
+      },
+      "score_top1": -5.215620517730713
+    }
+  ]
+}

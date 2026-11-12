@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATASET_PATH = ROOT / "evaluation" / "questions.json"
 OUTPUT_DIR = ROOT / "evaluation" / "results"
 CARTELLA_PDF = ROOT / "data" / "ingegneria_software"
-SOGLIA = 0  # stessa soglia del filtro usato in rag_pipeline.py
+SOGLIA = -3.0  # stessa soglia del filtro usato in rag_pipeline.py
 
 
 def leggi_pdf(cartella):
@@ -79,6 +79,16 @@ def stampa_riassunto(riassunto):
           f"{riassunto['rifiuti_corretti']}/{riassunto['n_non_rispondibili']}")
 
 
+def stampa_score_top1(risultati):
+    """Score del primo chunk di ogni domanda, dal piu' alto al piu' basso: serve a scegliere la soglia."""
+    print(f"\nScore del primo chunk (reranker@1) per domanda, SOGLIA = {SOGLIA}")
+    print(f"{'id':<5}{'tipo':<16}{'score':>8}  tenuta dal filtro?")
+    for r in sorted(risultati, key=lambda r: -(r["score_top1"] if r["score_top1"] is not None else -1e9)):
+        tipo = "con risposta" if r["rispondibile"] else "fuori contesto"
+        tenuta = "si" if r["chunk_dopo_filtro"] > 0 else "no (rifiutata)"
+        print(f"{r['id']:<5}{tipo:<16}{r['score_top1']:>8.2f}  {tenuta}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Valuta il retrieval del RAG sul dataset di domande.")
     parser.add_argument("--dataset", type=Path, default=DATASET_PATH)
@@ -121,6 +131,7 @@ def main():
     risultati = valuta(domande, pipeline_reale)
     riassunto = riassumi(risultati)
     stampa_riassunto(riassunto)
+    stampa_score_top1(risultati)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     ora = datetime.now().strftime("%Y%m%d_%H%M%S")

@@ -1,0 +1,311 @@
+[
+  {
+    "id": "q21",
+    "domanda": "Ma perché la manutenzione di un software finisce per costare così tanto, anche quando il programma funziona già?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "Adattativa — modifiche per adattare il sistema a cambiamenti nell'ambiente in cui",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "Evolutiva — aggiunta di nuove funzioni o miglioramento di quelle esistenti"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "Il rilascio e la manutenzione, da soli, pesano quanto tutte le altre fasi messe insieme"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "un sistema non \"finisce\" quando viene rilasciato, anzi è lì che comincia la fase più costosa"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+        "frase": "il costo di correggere un errore cresce man mano che si scopre più tardi nel ciclo di vita",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "può costringere a rifare design, codice, test e documentazione"
+          },
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "gli errori nei requisiti, pur meno frequenti, sono spesso i più costosi da correggere"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "del costo crescente degli errori scoperti tardi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q22",
+    "domanda": "Se il mio progetto è in ritardo, perché non posso semplicemente assumere altri programmatori e finire prima?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+        "frase": "Non tutte le attività si possono dividere tra un numero arbitrario di persone",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "ignora sia l'indivisibilità di certe attività sia il costo crescente di comunicazione"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+        "frase": "Più persone → più comunicazione e coordinamento necessari",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "il costo di coordinamento cresce più velocemente del lavoro utile"
+          },
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "il costo di comunicazione supera il beneficio"
+          },
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "più persone significa più percorsi di comunicazione"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q23",
+    "domanda": "Ma alla fine che cambia tra Waterfall e incrementale? Se il cliente cambia idea a metà progetto, quale conviene?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "I cambiamenti sono costosi, specialmente sui requisiti",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "il prezzo è avere feedback reale solo alla fine"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "Il feedback dagli utenti arriva solo alla fine"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "Il modello incrementale ottimizza per adattabilità e riduzione del rischio",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "Ideali quando i requisiti cambiano nel tempo o non sono interamente definiti"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "Le prime release aiutano a capire meglio i requisiti per quelle successive"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q24",
+    "domanda": "Se l'IA ormai riesce a scrivere codice, a che serve ancora un ingegnere del software?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "L'IA generativa può fornire supporto lungo tutto il processo di sviluppo",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "Generare, spiegare e modificare codice"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "valutare le soluzioni proposte e garantirne l'adeguatezza richiede comunque competenza",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "non sostituisce il giudizio necessario per affrontare la complessità essenziale del problema"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "restano necessari comprensione del dominio e giudizio umano"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "si accumula quando si integra codice generato senza comprenderlo davvero",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "Il tempo risparmiato all'inizio può essere pagato in seguito, con gli interessi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q25",
+    "domanda": "Non ho capito: un programma lento è un problema di requisito funzionale o non funzionale?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+        "frase": "Il tempo di risposta per 1 milione di stringhe deve essere inferiore a 2 secondi",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "quanto bene una caratteristica — es. il tempo di risposta — è soddisfatta"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q26",
+    "domanda": "Ma perché bisogna perdere tempo a definire i requisiti? Non posso iniziare a programmare e correggere gli errori dopo?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+        "frase": "trasformare un'esigenza vaga in un insieme di requisiti precisi",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "I requisiti descrivono il problema reale da risolvere, non ancora la soluzione"
+          },
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "tutte informazioni che vanno esplicitate come requisiti prima di progettare"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+        "frase": "il costo di correggere un errore cresce man mano che si scopre più tardi nel ciclo di vita",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "può costringere a rifare design, codice, test e documentazione"
+          },
+          {
+            "documento": "Ingegneria del Software - L1 - Appunti e ripasso esame.pdf",
+            "frase": "gli errori nei requisiti, pur meno frequenti, sono spesso i più costosi da correggere"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "adatto solo a progetti molto semplici: appena la complessità cresce",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "Perché non prevede fasi esplicite di analisi dei requisiti e progettazione prima di scrivere"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q27",
+    "domanda": "Che differenza c'è tra unit test, integration test, system test e acceptance test? Non fanno tutti la stessa cosa?",
+    "rispondibile": true,
+    "evidenze": [
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "Unit testing I singoli componenti, isolatamente",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "Unit testing (chi sviluppa il componente)"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "si verifica prima che ogni singolo mattoncino funzioni da solo (unit)"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "Integration testing Che componenti diversi funzionino bene insieme",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "integration testing (il team)"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "che i mattoncini si incastrino correttamente tra loro (integration)"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "System testing Il sistema completo",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "system testing (un gruppo di tester dedicato)"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "poi che l'edificio intero regga (system)"
+          }
+        ]
+      },
+      {
+        "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+        "frase": "Acceptance testing Che il sistema soddisfi le esigenze reali",
+        "alternative": [
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "acceptance testing (il committente)"
+          },
+          {
+            "documento": "Ingegneria del Software - L2 - Appunti e ripasso esame.pdf",
+            "frase": "sia davvero quello che il committente voleva abitare"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "q28",
+    "domanda": "Ma con Kanban come si decide quante attività posso tenere contemporaneamente in lavorazione?",
+    "rispondibile": false,
+    "evidenze": []
+  },
+  {
+    "id": "q29",
+    "domanda": "In una pipeline DevOps, come configuro concretamente il deployment automatico con GitHub Actions?",
+    "rispondibile": false,
+    "evidenze": []
+  },
+  {
+    "id": "q30",
+    "domanda": "Mi spieghi come funziona il design pattern Observer e come si implementa in Java?",
+    "rispondibile": false,
+    "evidenze": []
+  },
+  {
+    "id": "q31",
+    "domanda": "Se uso Kubernetes, come faccio a scalare automaticamente i microservizi in base alla CPU?",
+    "rispondibile": false,
+    "evidenze": []
+  },
+  {
+    "id": "q32",
+    "domanda": "Quali sono le metriche DORA e come si calcolano per valutare un team DevOps?",
+    "rispondibile": false,
+    "evidenze": []
+  }
+]

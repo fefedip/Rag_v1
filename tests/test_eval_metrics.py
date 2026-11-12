@@ -190,3 +190,28 @@ def test_riassunto():
     assert r["metriche"]["filtro@5"] == {"recall": 0.5, "hit": 0.5}
     assert r["rifiuti_sbagliati"] == 1      # q2: rispondibile ma 0 chunk dopo il filtro
     assert r["rifiuti_corretti"] == 1       # q3: fuori contesto e rifiutata
+
+
+# ---------------------------------------------------------------- tabella per l'analisi degli errori
+
+def test_tabella_dettaglio_marca_rilevanti_posizioni_e_soglia():
+    ibrida = [A1, A0, A2]                                    # ordine dell'hybrid
+    riordinati = [dict(A0, score=2.0), dict(A1, score=-1.0), dict(A2, score=-3.0)]
+    righe = tabella_dettaglio(ibrida, riordinati, [EV0], soglia=0, k_reranker=2).splitlines()
+    assert len(righe) == 6                                   # intestazione + 3 chunk + 2 righe tratteggiate
+    assert "* fatto 1" in righe[1] and righe[1].split()[:2] == ["1", "2"]   # A0: rer 1, hyb 2
+    assert "soglia 0" in righe[2]                            # il filtro taglia prima di A1
+    assert "fatto" not in righe[3]                           # A1 non contiene l'evidenza
+    assert "fine dei primi 2" in righe[4]
+
+
+def test_valuta_salva_lo_score_del_primo_chunk_del_reranker():
+    pipeline = lambda d: {"hybrid": [A0], "reranker": [dict(A0, score=1.5), dict(A1, score=-2.0)], "filtro": [A0]}
+    nessuno = lambda d: {"hybrid": [A0], "reranker": [], "filtro": []}
+    assert valuta([DOMANDE[0]], pipeline)[0]["score_top1"] == 1.5
+    assert valuta([DOMANDE[0]], nessuno)[0]["score_top1"] is None
+    assert valuta([DOMANDE[0]], _pipeline_finta_senza_score)[0]["score_top1"] is None
+
+
+def _pipeline_finta_senza_score(domanda):
+    return {"hybrid": [A0], "reranker": [A0], "filtro": [A0]}   # chunk senza "score": non deve rompersi

@@ -191,6 +191,8 @@ def valuta(domande, pipeline):
             "rispondibile": d["rispondibile"],
             "chunk_dopo_filtro": len(out["filtro"]),
             "id_chunk": {stadio: [c["id"] for c in out[stadio]] for stadio in out},
+            # score del primo chunk dopo il reranker: e' quello che decide se il filtro rifiuta la domanda
+            "score_top1": out["reranker"][0].get("score") if out["reranker"] else None,
         }
         if d["rispondibile"]:
             r["metriche"] = {

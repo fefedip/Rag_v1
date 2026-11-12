@@ -205,6 +205,18 @@
           {
             "documento": "Ingegneria del Software - L9 - Appunti e ripasso esame.pdf",
             "frase": "Accoppiamento (dal peggiore al migliore) → per contenuti (accesso a ciò che è interno)"
+          },
+          {
+            "documento": "Ingegneria del Software - L9 - Appunti e ripasso esame.pdf",
+            "frase": "per contenuti (peggiore) → per aree comuni → per controllo → per timbro → per dati"
+          },
+          {
+            "documento": "Ingegneria del Software - L9 - Appunti e ripasso esame.pdf",
+            "frase": "Per contenuti (content), per aree comuni (common), per controllo (control), per timbro (stamp)"
+          },
+          {
+            "documento": "Ingegneria del Software - L9 - Appunti e ripasso esame.pdf",
+            "frase": "Per contenuti (peggiore) Un modulo accede agli aspetti implementativi dell'altro"
           }
         ]
       }
