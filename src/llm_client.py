@@ -1,3 +1,4 @@
+from errors import TimError, LLMNonDisponibile, RISPOSTAAnomala
 from prompt_builder import costruisci_prompt
 from prompt_builder import SYSTEM_PROMPT
 import requests
@@ -20,22 +21,29 @@ def genera_risposta(domanda, contesto):
     "stream": False,
     "think": False
 }
+    try:
+        risposta = requests.post("http://127.0.0.1:11434/api/chat", json = payload, timeout = 180)
+    except requests.exceptions.Timeout as e:
+        raise TimError("Il modello non ha risposto entro 180 secondi") from e
+    except requests.exceptions.ConnectionError as e:
+        raise LLMNonDisponibile("Impossibile contattare Ollama: è avviato?") from e
 
-    risposta = requests.post("http://127.0.0.1:11434/api/chat", json = payload, timeout = 180)
+    try:
+        risposta.raise_for_status()
 
-    risposta.raise_for_status()
+        dati = risposta.json()
 
-    dati = risposta.json()
-
-    print("\n--- METRICHE OLLAMA ---")
-    print(f"Caricamento: {dati.get('load_duration', 0) / 1e9:.3f}s")
-    print(f"Elaborazione prompt: {dati.get('prompt_eval_duration', 0) / 1e9:.3f}s")
-    print(f"Generazione: {dati.get('eval_duration', 0) / 1e9:.3f}s")
-    print(f"Token input: {dati.get('prompt_eval_count')}")
-    print(f"Token output: {dati.get('eval_count')}")
-
-    return dati["message"]["content"]
-
+        return dati["message"]["content"]
+    except requests.exceptions.HTTPError as e:
+        raise RISPOSTAAnomala(
+            f"Errore HTTP, lo status è {risposta.status_code}"
+            ) from e
+    except requests.exceptions.JSONDecodeError as e:
+        raise RISPOSTAAnomala("Il corpo non è JSON valido") from e
+    except (KeyError, TypeError) as e:
+        raise RISPOSTAAnomala(
+            "La risposta JSON di Ollama non ha la struttura prevista"
+        ) from e
 
 if __name__ == "__main__":
     domanda = "Che cosa sono i casi d'uso?"
