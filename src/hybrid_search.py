@@ -1,8 +1,12 @@
 from find_collection import cerca, collection
 from bm25_search import bm25_cerca
+from errors import CollectionError
 
 def fondi_rrf(domanda, k_finale):
     k_candidati = collection.count()
+
+    if k_candidati == 0:
+        raise CollectionError()
 
     risultati_bm25 = bm25_cerca(domanda, k_candidati)
     risultati_denso = cerca(domanda, k_candidati)

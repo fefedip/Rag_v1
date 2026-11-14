@@ -1,4 +1,4 @@
-from errors import TimError, LLMNonDisponibile, RISPOSTAAnomala
+from errors import LLMTimeout, LLMRispostaNonValida, LLMNonDisponibile
 from prompt_builder import costruisci_prompt
 from prompt_builder import SYSTEM_PROMPT
 import requests
@@ -24,7 +24,7 @@ def genera_risposta(domanda, contesto):
     try:
         risposta = requests.post("http://127.0.0.1:11434/api/chat", json = payload, timeout = 180)
     except requests.exceptions.Timeout as e:
-        raise TimError("Il modello non ha risposto entro 180 secondi") from e
+        raise LLMTimeout("Il modello non ha risposto entro 180 secondi") from e
     except requests.exceptions.ConnectionError as e:
         raise LLMNonDisponibile("Impossibile contattare Ollama: è avviato?") from e
 
@@ -35,13 +35,13 @@ def genera_risposta(domanda, contesto):
 
         return dati["message"]["content"]
     except requests.exceptions.HTTPError as e:
-        raise RISPOSTAAnomala(
+        raise LLMRispostaNonValida(
             f"Errore HTTP, lo status è {risposta.status_code}"
             ) from e
     except requests.exceptions.JSONDecodeError as e:
-        raise RISPOSTAAnomala("Il corpo non è JSON valido") from e
+        raise LLMRispostaNonValida("Il corpo non è JSON valido") from e
     except (KeyError, TypeError) as e:
-        raise RISPOSTAAnomala(
+        raise LLMRispostaNonValida(
             "La risposta JSON di Ollama non ha la struttura prevista"
         ) from e
 
