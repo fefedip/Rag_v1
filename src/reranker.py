@@ -1,4 +1,3 @@
-from hybrid_search import fondi_rrf
 from sentence_transformers import CrossEncoder
 
 modello = CrossEncoder("cross-encoder/mmarco-mMiniLMv2-L12-H384-v1")
@@ -41,10 +40,4 @@ def filtra_risultati(risultati, soglia, k_finale=5):
 
     return lista_filtrata[:k_finale]
 
-#if __name__ == "__main__":
-    #domanda = "Quali sono le principali cause della Rivoluzione francese?"
-    #candidati_ibrida = fondi_rrf(domanda, 20)
-    #for chunk in candidati_ibrida[:5]:
-        #print(chunk[3], chunk[1], chunk[0])
-    #for chunk in reranker(domanda, candidati_ibrida):
-            #print(chunk[3], chunk[1], chunk[0], chunk[2])
+

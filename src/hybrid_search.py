@@ -31,7 +31,3 @@ def fondi_rrf(domanda, k_finale):
 
     return risultati_finali
 
-
-#if __name__ == "__main__":
-   #for r in fondi_rrf("cosa sono i casi d'uso", 30):
-        #print(r[3], r[1], r[0], r[2])

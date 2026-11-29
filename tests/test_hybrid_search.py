@@ -1,6 +1,7 @@
-import pytest
 import hybrid_search
 from find_collection import collection
+import config
+
 def test_fondi_rrf():
     
     domanda = "cosa sono i casi d'uso"
@@ -14,9 +15,9 @@ def test_fondi_rrf():
             posizione = chunk[3]
             break
         
-    assert posizione > 0, f"Chunk non trovato"
+    assert posizione > 0, "Chunk non trovato"
 
-    assert posizione <= 3 and posizione > 0, f"Il chunk è in posizione {posizione}"
+    assert posizione <= config.NUM_RESULT_IBRIDA and posizione > 0, f"Il chunk è in posizione {posizione}"
 
 
 

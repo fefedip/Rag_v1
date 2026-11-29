@@ -45,15 +45,4 @@ def genera_risposta(domanda, contesto):
             "La risposta JSON di Ollama non ha la struttura prevista"
         ) from e
 
-if __name__ == "__main__":
-    domanda = "Che cosa sono i casi d'uso?"
 
-    contesto = (
-        "[Fonte 1]\n"
-        "I casi d'uso descrivono le interazioni "
-        "tra utenti e sistema."
-    )
-
-    risposta = genera_risposta(domanda, contesto)
-
-    print(risposta)

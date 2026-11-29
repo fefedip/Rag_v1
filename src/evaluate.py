@@ -14,6 +14,7 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
+import config
 
 from eval_metrics import STADI, riassumi, tabella_dettaglio, valida_dataset, valuta
 
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATASET_PATH = ROOT / "evaluation" / "questions.json"
 OUTPUT_DIR = ROOT / "evaluation" / "results"
 CARTELLA_PDF = ROOT / "data" / "ingegneria_software"
-SOGLIA = -3.0  # stessa soglia del filtro usato in rag_pipeline.py
+
 
 
 def leggi_pdf(cartella):
@@ -45,8 +46,8 @@ def candidati_completi(domanda):
     from hybrid_search import fondi_rrf
     from reranker import reranker
 
-    ibrida = fondi_rrf(domanda, 20)
-    riordinati = reranker(domanda, ibrida, 20)
+    ibrida = fondi_rrf(domanda, config.NUM_RESULT_IBRIDA)
+    riordinati = reranker(domanda, ibrida, config.NUM_RESULT_IBRIDA)
     return [_a_dict(c) for c in ibrida], [_a_dict(c) for c in riordinati]
 
 
@@ -55,9 +56,9 @@ def pipeline_reale(domanda):
     from hybrid_search import fondi_rrf
     from reranker import filtra_risultati, reranker
 
-    ibrida = fondi_rrf(domanda, 20)
-    riordinati = reranker(domanda, ibrida, 5)
-    filtrati = filtra_risultati(riordinati, SOGLIA, 5)
+    ibrida = fondi_rrf(domanda, config.NUM_RESULT_IBRIDA)
+    riordinati = reranker(domanda, ibrida, config.NUM_RESULT_FINALI)
+    filtrati = filtra_risultati(riordinati, config.SOGLIA, config.NUM_RESULT_FINALI)
     return {
         "hybrid": [_a_dict(c) for c in ibrida],
         "reranker": [_a_dict(c) for c in riordinati],
@@ -81,7 +82,7 @@ def stampa_riassunto(riassunto):
 
 def stampa_score_top1(risultati):
     """Score del primo chunk di ogni domanda, dal piu' alto al piu' basso: serve a scegliere la soglia."""
-    print(f"\nScore del primo chunk (reranker@1) per domanda, SOGLIA = {SOGLIA}")
+    print(f"\nScore del primo chunk (reranker@1) per domanda, SOGLIA = {config.SOGLIA}")
     print(f"{'id':<5}{'tipo':<16}{'score':>8}  tenuta dal filtro?")
     for r in sorted(risultati, key=lambda r: -(r["score_top1"] if r["score_top1"] is not None else -1e9)):
         tipo = "con risposta" if r["rispondibile"] else "fuori contesto"
@@ -125,7 +126,7 @@ def main():
         for n, ev in enumerate(domanda["evidenze"], start=1):
             print(f"  fatto {n}: {ev['frase']}")
         print()
-        print(tabella_dettaglio(ibrida, riordinati, domanda["evidenze"], SOGLIA))
+        print(tabella_dettaglio(ibrida, riordinati, domanda["evidenze"], config.SOGLIA))
         return
 
     risultati = valuta(domande, pipeline_reale)
@@ -139,7 +140,7 @@ def main():
     payload = {
         "nome": args.nome,
         "creato_il": datetime.now().isoformat(timespec="seconds"),
-        "soglia": SOGLIA,
+        "soglia": config.SOGLIA,
         "riassunto": riassunto,
         "dettaglio": risultati,
     }

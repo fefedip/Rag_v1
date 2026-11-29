@@ -1,5 +1,4 @@
-from hybrid_search import fondi_rrf
-from reranker import reranker, filtra_risultati
+
 
 def costruisci_contesto(chunks):
     parti = []
@@ -15,13 +14,3 @@ def costruisci_contesto(chunks):
     return "\n\n".join(parti)
     
 
-if __name__ == "__main__":
-    domanda = "Che cosa sono i casi d'uso?"
-
-    candidati = fondi_rrf(domanda, 20)
-    risultati = reranker(domanda, candidati)
-    filtrati = filtra_risultati(risultati, soglia=0)
-
-    contesto = costruisci_contesto(filtrati)
-
-    print(contesto)
