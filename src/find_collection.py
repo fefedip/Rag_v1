@@ -1,5 +1,6 @@
 from sentence_transformers import SentenceTransformer
 import chromadb
+from errors import CollectionError
 
 
 modello = SentenceTransformer("intfloat/multilingual-e5-base")

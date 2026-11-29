@@ -2,6 +2,8 @@ from sentence_transformers import SentenceTransformer
 import document_loader
 import chromadb
 
+
+
 modello = SentenceTransformer("intfloat/multilingual-e5-base")
 client = chromadb.PersistentClient(path="vector_store/") #collegamento con chroma a dove si trova il database dei vettori
 collection = client.get_or_create_collection(name="ingegneria_software")
